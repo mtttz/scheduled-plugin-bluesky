@@ -1,7 +1,8 @@
 {
-    "name": "Mastodon Timeline",
-    "author": "kunsi, sophie, dividuum",
-    "desc": "Shows toots from a tag timeline, based on the Twitter Module by fw@dividuum.de",
+    "name": "Bluesky Timeline",
+    "author": "mtttz, kunsi, sophie, dividuum",
+    "desc": "Shows posts from a tag timeline, based on the Mastodon Module by fw@dividuum.de and sophie@selfnet.de",
+    "lifecycle": "alpha",
     "nesting": {
         "parents": ["scheduled-plugin"],
         "childs": []
@@ -9,6 +10,6 @@
     "platforms": ["pi/epoch-1", "pi/epoch-2"],
     "offline": {
         "support": "no",
-        "info": "Needs to fetch remote mastodon content"
+        "info": "Needs to fetch remote Bluesky content"
     }
 }

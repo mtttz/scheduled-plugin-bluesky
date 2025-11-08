@@ -2,7 +2,7 @@ Unless otherwise (see below) noted:
 
     BSD 2-Clause License
 
-    Copyright (c) 2020 Florian Wesch <fw@dividuum.de> and Sophie Schiller <sophie@selfnet.de>
+    Copyright (c) 2020 Florian Wesch <fw@dividuum.de>, Sophie Schiller <sophie@selfnet.de> and Matteo Tietz <mail@mtttz.net>
     All rights reserved.
 
     Redistribution and use in source and binary forms, with or without
@@ -27,18 +27,15 @@ Unless otherwise (see below) noted:
     OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 package.png
-mastodon-logo.png
-    Jin Nguyen, AGPL http://www.gnu.org/licenses/agpl.html, via Wikimedia Commons
-    https://commons.wikimedia.org/wiki/File:Mastodon_Logotype_(Simple).svg
+bluesky-logo.png
+node.png
+    Eric Bailey, public domain, via Wikimedia Commons
+    https://commons.wikimedia.org/wiki/File:Bluesky_Logo.svg
 
 default-font.ttf
     Originally called OpenSansEmoji.ttf
     Apache 2.0 licenced
     https://github.com/MorbZ/OpenSansEmoji
-
-package-header.jpg
-    CC BY-SA 4.0
-    https://docs.joinmastodon.org/elephant.svg
 
 hosted.py / hosted.js
     Part of the info-beamer hosted SDK
