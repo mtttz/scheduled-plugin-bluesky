@@ -18,7 +18,7 @@ from hosted import config
 
 session = requests.Session()
 headers = {
-    'User-Agent': 'info-beamer mastodon poller serial {}'.format(environ.get('SERIAL', 'unknown')),
+    'User-Agent': 'info-beamer bluesky poller serial {}'.format(environ.get('SERIAL', 'unknown')),
     'Accept': 'application/json'
 }
 
@@ -32,18 +32,18 @@ def cache_image(url):
                 r.raise_for_status()
                 f.write(r.content)
         except Exception as e:
-            sys.stderr.write("[mastodon] exception while caching image {} - {}\n".format(url, e))
+            sys.stderr.write("[bluesky] exception while caching image {} - {}\n".format(url, e))
             return None
     return image_filename
 
-class MastodonPost:
+class BlueskyPost:
     def __init__(self, post):
         self.post = post
         self.profile_image = None
         self.attachment_image = None
 
     def _log(self, text):
-        sys.stderr.write("[mastodon] [toot {}] {}\n".format(self, text))
+        sys.stderr.write("[bluesky] [post {}] {}\n".format(self, text))
 
     def __str__(self):
         return self.post.get('id', 0)
@@ -126,7 +126,7 @@ class MastodonPost:
         if config.filter_garbage and ('@twitter.com' in self.post['content'] or "x.com/" in self.post["content"] or 'nitter.net/' in self.post['content']):
             self._log("Filtered: from Twitter")
             return True
-        if config.filter_spoilertexttoots and self.post['spoiler_text']:
+        if config.filter_spoilertextposts and self.post['spoiler_text']:
             self._log("Filtered: has spoiler")
             return True
         if self.is_from_blocked_account:
@@ -135,11 +135,11 @@ class MastodonPost:
         return False
 
 
-class MastodonFetcher:
+class BlueskyFetcher:
     def __init__(self):
         self.session = requests.Session()
         self.session.headers =  {
-            'User-Agent': 'info-beamer mastodon poller serial {}'.format(environ.get('SERIAL', 'unknown')),
+            'User-Agent': 'info-beamer bluesky poller serial {}'.format(environ.get('SERIAL', 'unknown')),
             'Accept': 'application/json'
         }
         self.not_before = int(time.mktime(datetime.strptime(config.not_before, "%Y-%m-%d").timetuple()))
@@ -150,7 +150,7 @@ class MastodonFetcher:
             something = repr(something)
         if tag is not None:
             something = "[#{}] {}".format(tag, something)
-        sys.stderr.write("[mastodon] {}\n".format(something))
+        sys.stderr.write("[bluesky] {}\n".format(something))
 
     def _fetch(self, tag):
         self._log("starting _fetch()", tag=tag)
@@ -166,27 +166,26 @@ class MastodonFetcher:
 
     def fetch_and_parse(self, tag):
         try:
-            toots = self._fetch(tag)
-            for post in toots:
-                toot = MastodonPost(post)
-                if toot in self.posts:
-                    self._log("ignoring {} because duplicate".format(toot), tag=tag)
+            posts = self._fetch(tag)
+            for post in posts:
+                post = BlueskyPost(post)
+                if post in self.posts:
+                    self._log("ignoring {} because duplicate".format(post), tag=tag)
                     continue
-                if toot.ignore_post:
-                    # reason already printed by MastodonPost
+                if post.ignore_post:
+                    # reason already printed by BlueskyPost
                     continue
-                if toot.created_timestamp < self.not_before:
-                    self._log("ignoring {} because it was created too long ago (is {}, want {})".format(toot, toot.created_timestamp, self.not_before), tag=tag)
-                self.posts.append(toot)
+                if post.created_timestamp < self.not_before:
+                    self._log("ignoring {} because it was created too long ago (is {}, want {})".format(post, post.created_timestamp, self.not_before), tag=tag)
+                self.posts.append(post)
         except Exception as e:
             self._log(e, tag=tag)
 
     def cache_and_cleanup_images(self):
         images = {
-            'mastodon-logo.png',
+            'bluesky-logo.png',
             'node.png',
             'package.png',
-            'package-header.jpg'
         }
         to_delete = set()
         for post in self.posts:
@@ -222,9 +221,9 @@ class MastodonFetcher:
             })
         self._log("have gotten {} posts in total".format(len(out)))
         if len(out) > 0:
-            with open('tootlist.json', 'wb') as f:
+            with open('postlist.json', 'wb') as f:
                 f.write(json.dumps(out, ensure_ascii=False).encode('utf8'))
-            self._log("wrote {} posts to tootlist.json".format(len(out)))
+            self._log("wrote {} posts to postlist.json".format(len(out)))
 
 
 def main():
@@ -237,7 +236,7 @@ def main():
 
     while 1:
         try:
-            poller = MastodonFetcher()
+            poller = BlueskyFetcher()
             for tag in config.tag.split(','):
                 poller.fetch_and_parse(tag.strip())
             poller.cache_and_cleanup_images()

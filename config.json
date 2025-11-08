@@ -1,9 +1,9 @@
 {
-  "baseurl": "https://chaos.social",
+  "baseurl": "https://bsky.social",
   "count": 20,
   "filter_accounts": "feditrends@mastodont.cat",
   "filter_garbage": true,
-  "filter_spoilertexttoots": true,
+  "filter_spoilertextposts": true,
   "font": {
     "asset_name": "default-font.ttf",
     "filename": "default-font.ttf"
@@ -32,7 +32,7 @@
   "tag": "rc3",
   "text_over_under": "over",
   "max_text_lines": "10",
-  "toot_color": {
+  "post_color": {
     "a": 1,
     "b": 1,
     "g": 1,
